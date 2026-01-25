@@ -169,4 +169,48 @@ fun main() {
         val pred = perceptron.predict(point)
         println("Point [${point[0]}, ${point[1]}] -> Prediction: $pred")
     }
+
+    // ==========================================
+    // DEMO: Logic Gates (AND / OR)
+    // ==========================================
+
+    println("\n=== Logic Gate Demos ===")
+
+    // Inputs for logic gates (Truth Table inputs)
+    val logicInputs = arrayOf(
+        doubleArrayOf(0.0, 0.0),
+        doubleArrayOf(0.0, 1.0),
+        doubleArrayOf(1.0, 0.0),
+        doubleArrayOf(1.0, 1.0)
+    )
+
+    // --- AND Gate ---
+    // Output is 1 only if both inputs are 1
+    val andLabels = intArrayOf(0, 0, 0, 1)
+
+    println("\nTraining AND Gate...")
+    val andPerceptron = Perceptron(learningRate = 0.1, maxEpochs = 20)
+    andPerceptron.fit(logicInputs, andLabels)
+
+    println("Testing AND Gate:")
+    for (input in logicInputs) {
+        val pred = andPerceptron.predict(input)
+        println("Input: [${input[0].toInt()}, ${input[1].toInt()}] -> Prediction: $pred (Expected: ${if (input[0] == 1.0 && input[1] == 1.0) 1 else 0})")
+    }
+    println("Learned Weights (AND): [${String.format("%.2f", andPerceptron.getWeights()[0])}, ${String.format("%.2f", andPerceptron.getWeights()[1])}], Bias: ${String.format("%.2f", andPerceptron.getBias())}")
+
+    // --- OR Gate ---
+    // Output is 1 if at least one input is 1
+    val orLabels = intArrayOf(0, 1, 1, 1)
+
+    println("\nTraining OR Gate...")
+    val orPerceptron = Perceptron(learningRate = 0.1, maxEpochs = 20)
+    orPerceptron.fit(logicInputs, orLabels)
+
+    println("Testing OR Gate:")
+    for (input in logicInputs) {
+        val pred = orPerceptron.predict(input)
+        println("Input: [${input[0].toInt()}, ${input[1].toInt()}] -> Prediction: $pred (Expected: ${if (input[0] == 1.0 || input[1] == 1.0) 1 else 0})")
+    }
+    println("Learned Weights (OR): [${String.format("%.2f", orPerceptron.getWeights()[0])}, ${String.format("%.2f", orPerceptron.getWeights()[1])}], Bias: ${String.format("%.2f", orPerceptron.getBias())}")
 }

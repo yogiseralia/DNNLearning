@@ -138,3 +138,47 @@ if __name__ == "__main__":
     for point in test_points:
         pred = perceptron.predict(point)
         print(f"Point {point} -> Prediction: {pred}")
+
+    # ==========================================
+    # DEMO: Logic Gates (AND / OR)
+    # ==========================================
+
+    print("\n=== Logic Gate Demos ===")
+
+    # Inputs for logic gates (Truth Table inputs)
+    logic_inputs = [
+        [0.0, 0.0],
+        [0.0, 1.0],
+        [1.0, 0.0],
+        [1.0, 1.0]
+    ]
+
+    # --- AND Gate ---
+    # Output is 1 only if both inputs are 1
+    and_labels = [0, 0, 0, 1]
+
+    print("\nTraining AND Gate...")
+    and_perceptron = Perceptron(learning_rate=0.1, max_epochs=20)
+    and_perceptron.fit(logic_inputs, and_labels)
+
+    print("Testing AND Gate:")
+    for inp in logic_inputs:
+        pred = and_perceptron.predict(inp)
+        expected = 1 if inp[0] == 1.0 and inp[1] == 1.0 else 0
+        print(f"Input: {[int(i) for i in inp]} -> Prediction: {pred} (Expected: {expected})")
+    print(f"Learned Weights (AND): [{and_perceptron.weights[0]:.2f}, {and_perceptron.weights[1]:.2f}], Bias: {and_perceptron.bias:.2f}")
+
+    # --- OR Gate ---
+    # Output is 1 if at least one input is 1
+    or_labels = [0, 1, 1, 1]
+
+    print("\nTraining OR Gate...")
+    or_perceptron = Perceptron(learning_rate=0.1, max_epochs=20)
+    or_perceptron.fit(logic_inputs, or_labels)
+
+    print("Testing OR Gate:")
+    for inp in logic_inputs:
+        pred = or_perceptron.predict(inp)
+        expected = 1 if inp[0] == 1.0 or inp[1] == 1.0 else 0
+        print(f"Input: {[int(i) for i in inp]} -> Prediction: {pred} (Expected: {expected})")
+    print(f"Learned Weights (OR): [{or_perceptron.weights[0]:.2f}, {or_perceptron.weights[1]:.2f}], Bias: {or_perceptron.bias:.2f}")
